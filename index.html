@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Land Tracking App</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      min-height:100vh;
+      padding:40px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:35px;
+      color:#333;
+    }
+
+    .form-section{
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom:30px;
+    }
+
+    .form-section h2{
+      margin-bottom:20px;
+      color:#222;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:15px;
+    }
+
+    input,
+    select,
+    textarea{
+      width:100%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:6px;
+      font-size:15px;
+    }
+
+    textarea{
+      resize:none;
+      height:100px;
+    }
+
+    button{
+      margin-top:20px;
+      padding:12px 20px;
+      border:none;
+      background:#007bff;
+      color:white;
+      border-radius:6px;
+      cursor:pointer;
+      font-size:15px;
+    }
+
+    button:hover{
+      background:#0056b3;
+    }
+
+    .land-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:20px;
+    }
+
+    .land-card{
+      background:white;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .land-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .land-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .land-content{
+      padding:20px;
+    }
+
+    .land-content h3{
+      margin-bottom:10px;
+      color:#222;
+    }
+
+    .land-content p{
+      margin-bottom:8px;
+      color:#555;
+      line-height:1.6;
+    }
+
+    .status{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:20px;
+      color:white;
+      font-size:13px;
+      margin-bottom:12px;
+    }
+
+    .available{
+      background:green;
+    }
+
+    .sold{
+      background:red;
+    }
+
+    .buttons{
+      margin-top:15px;
+      display:flex;
+      gap:10px;
+    }
+
+    .delete-btn{
+      background:red;
+    }
+
+    .delete-btn:hover{
+      background:darkred;
+    }
+
+    .update-btn{
+      background:orange;
+    }
+
+    .update-btn:hover{
+      background:darkorange;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Land Tracking Management App</h1>
+
+  <!-- FORM -->
+
+  <div class="form-section">
+
+    <h2>Add Land Record</h2>
+
+    <div class="form-grid">
+
+      <input type="text"
+             id="ownerName"
+             placeholder="Owner Name">
+
+      <input type="text"
+             id="location"
+             placeholder="Location">
+
+      <input type="text"
+             id="area"
+             placeholder="Land Area">
+
+      <input type="text"
+             id="price"
+             placeholder="Price">
+
+      <input type="text"
+             id="image"
+             placeholder="Land Image URL">
+
+      <select id="status">
+
+        <option value="Available">
+          Available
+        </option>
+
+        <option value="Sold">
+          Sold
+        </option>
+
+      </select>
+
+    </div>
+
+    <button onclick="addLand()">
+
+      Add Land Record
+
+    </button>
+
+  </div>
+
+  <!-- LAND RECORDS -->
+
+  <div class="land-grid"
+       id="landGrid">
+
+  </div>
+
+</div>
+
+<script>
+
+  let lands = [
+
+    {
+
+      owner:"Rahul",
+
+      location:"Kerala",
+
+      area:"10 Acres",
+
+      price:"₹20 Lakhs",
+
+      image:"https://images.unsplash.com/photo-1506744038136-46273834b3fb",
+
+      status:"Available"
+
+    },
+
+    {
+
+      owner:"Anjali",
+
+      location:"Tamil Nadu",
+
+      area:"5 Acres",
+
+      price:"₹12 Lakhs",
+
+      image:"https://images.unsplash.com/photo-1501785888041-af3ef285b470",
+
+      status:"Sold"
+
+    }
+
+  ];
+
+
+  function displayLands(){
+
+    const landGrid =
+    document.getElementById('landGrid');
+
+    landGrid.innerHTML = "";
+
+    lands.forEach((land,index)=>{
+
+      const statusClass =
+      land.status === "Available"
+      ? "available"
+      : "sold";
+
+      landGrid.innerHTML += `
+
+        <div class="land-card">
+
+          <img src="${land.image}">
+
+          <div class="land-content">
+
+            <span class="status ${statusClass}">
+              ${land.status}
+            </span>
+
+            <h3>${land.owner}</h3>
+
+            <p>
+              <strong>Location:</strong>
+              ${land.location}
+            </p>
+
+            <p>
+              <strong>Area:</strong>
+              ${land.area}
+            </p>
+
+            <p>
+              <strong>Price:</strong>
+              ${land.price}
+            </p>
+
+            <div class="buttons">
+
+              <button class="update-btn"
+                      onclick="toggleStatus(${index})">
+
+                Change Status
+
+              </button>
+
+              <button class="delete-btn"
+                      onclick="deleteLand(${index})">
+
+                Delete
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      `;
+
+    });
+
+  }
+
+
+  function addLand(){
+
+    const owner =
+    document.getElementById('ownerName').value;
+
+    const location =
+    document.getElementById('location').value;
+
+    const area =
+    document.getElementById('area').value;
+
+    const price =
+    document.getElementById('price').value;
+
+    const image =
+    document.getElementById('image').value;
+
+    const status =
+    document.getElementById('status').value;
+
+
+    if(owner === "" ||
+       location === "" ||
+       area === "" ||
+       price === "" ||
+       image === ""){
+
+      alert("Please fill all fields");
+
+      return;
+
+    }
+
+    lands.push({
+
+      owner,
+      location,
+      area,
+      price,
+      image,
+      status
+
+    });
+
+    displayLands();
+
+    document.getElementById('ownerName').value = "";
+    document.getElementById('location').value = "";
+    document.getElementById('area').value = "";
+    document.getElementById('price').value = "";
+    document.getElementById('image').value = "";
+
+  }
+
+
+  function deleteLand(index){
+
+    lands.splice(index,1);
+
+    displayLands();
+
+  }
+
+
+  function toggleStatus(index){
+
+    if(lands[index].status === "Available"){
+
+      lands[index].status = "Sold";
+
+    }
+
+    else{
+
+      lands[index].status = "Available";
+
+    }
+
+    displayLands();
+
+  }
+
+
+  displayLands();
+
+</script>
+
+</body>
+</html>
